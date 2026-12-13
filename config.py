@@ -1,8 +1,6 @@
 import pygame
 from pygame.locals import *
 
-pygame.init()
-
 
 def tela():
     comprimento = 1280

@@ -1,28 +1,32 @@
 import pygame
 from pygame.locals import *
 
-def personagem(tela, x, y):
-
-    rect = pygame.draw.rect(tela, (255, 255, 255), (x, y, 50, 50))
-
-    return rect
-
-
-
+class Personagem:
+    def __init__(self, x, y, vida, velocidade):
+        self.x = x
+        self.y = y
+        self.vida = vida
+        self.velocidade = velocidade
 
 
-def movimentacao(x, y):
+    def desenhar(self, tela):
+        rect_personagem = pygame.draw.rect(tela, (255, 255, 255), (self.x, self.y, 50, 50))
 
-    if pygame.key.get_pressed()[K_w]:
-        y -= 5
+        return rect_personagem
 
-    if pygame.key.get_pressed()[K_s]:
-        y += 5
+    def movimentacao(self):
 
-    if pygame.key.get_pressed()[K_a]:
-        x -= 5
+        if pygame.key.get_pressed()[K_w]:
+            self.y -= self.velocidade
 
-    if pygame.key.get_pressed()[K_d]:
-        x += 5
+        if pygame.key.get_pressed()[K_s]:
+            self.y += self.velocidade
 
-    return x, y
+        if pygame.key.get_pressed()[K_a]:
+            self.x -= self.velocidade
+
+        if pygame.key.get_pressed()[K_d]:
+            self.x += self.velocidade
+
+        return self.x, self.y
+

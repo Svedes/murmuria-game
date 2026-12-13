@@ -4,12 +4,18 @@ import sys
 from sys import exit
 import config # ---> Importa as configurações do jogo
 import jogador # ---> Importa o arquivo do jogador
+import coletaveis # ---> Importa os coletáveis do jogo
+
+pygame.init() # ---> Inicializa o pygame
 
 tela, comprimento, largura = config.tela() # ---> Função que trás a tela e o tamanho
 
-# Coordenadas do personagem
+# Informações do personagem
 x = comprimento / 2
 y = largura / 2
+velocidade = 10
+vida = 3
+protagonista = jogador.Personagem(x, y, vida, velocidade)
 
 relogio = pygame.time.Clock()
 
@@ -22,9 +28,11 @@ while True:
         if event.type == QUIT:
             exit()
 
-    personagem = jogador.personagem(tela, x, y)
+    protagonista.movimentacao()
+    protagonista.desenhar(tela)
 
-    x, y = jogador.movimentacao(x, y)
+    rect_azul = coletaveis.itens(tela)
+
 
     
             
