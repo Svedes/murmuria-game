@@ -30,3 +30,6 @@ class Personagem:
 
         return self.x, self.y
 
+
+
+
