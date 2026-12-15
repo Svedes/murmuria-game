@@ -10,7 +10,7 @@ class Personagem:
 
 
     def desenhar(self, tela):
-        rect_personagem = pygame.draw.rect(tela, (255, 255, 255), (self.x, self.y, 50, 50))
+        rect_personagem = pygame.draw.rect(tela, (255, 255, 255), (self.x, self.y, 32, 32))
 
         return rect_personagem
 

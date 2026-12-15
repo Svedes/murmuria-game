@@ -7,9 +7,11 @@ from random import randint
 def itens(tela, x_novo, y_novo):
 
     rect_azul = pygame.draw.rect(tela, (0,0, 255), (x_novo, y_novo, 40, 40))
-    reta = pygame.draw.line(tela, (255, 255, 255), (440, 360), (840, 360), 3)
+    rect_verde = pygame.draw.rect(tela, (0, 255, 0), (1280/2, 0, 160, 30))
+    parede = pygame.draw.rect(tela, (255, 0, 0), (0, 0, 640, 30))
+    parede2 = pygame.draw.rect(tela, (255, 0, 0), (800, 0, 480, 30))
 
-    return rect_azul, reta
+    return rect_azul, rect_verde, parede, parede2
 
 def spawnAleatorio():
     x_novo = randint(0, 1240)
