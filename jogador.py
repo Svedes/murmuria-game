@@ -2,15 +2,17 @@ import pygame
 from pygame.locals import *
 
 class Personagem:
-    def __init__(self, x, y, vida, velocidade):
+    def __init__(self, x, y, vida, velocidade, comprimento_personagem, largura_personagem):
         self.x = x
         self.y = y
         self.vida = vida
         self.velocidade = velocidade
+        self.comprimento_personagem = comprimento_personagem
+        self.largura_personagem = largura_personagem
 
 
     def desenhar(self, tela):
-        rect_personagem = pygame.draw.rect(tela, (255, 255, 255), (self.x, self.y, 32, 32))
+        rect_personagem = pygame.draw.rect(tela, (255, 255, 255), (self.x, self.y, self.comprimento_personagem, self.largura_personagem))
 
         return rect_personagem
 

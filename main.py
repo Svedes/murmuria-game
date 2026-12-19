@@ -14,9 +14,12 @@ x = comprimento / 2
 y = largura / 2
 velocidade = 10
 vida = 3
-protagonista = jogador.Personagem(x, y, vida, velocidade) # ---> Classe personagem
+comprimento_personagem = 32
+largura_personagem = 32
+protagonista = jogador.Personagem(x, y, vida, velocidade, comprimento_personagem, largura_personagem) # ---> Classe personagem
 
 # Configurações 
+espessura_parede = 30
 relogio = pygame.time.Clock()
 fonte = pygame.font.SysFont('arial', 40, True, True)
 ambiente_atual = "casa"
@@ -63,17 +66,17 @@ while True:
 
     # Colisões com as paredes da tela
     if ambiente_atual == "casa":
-        if protagonista.x <= 30:
-            protagonista.x = 30
+        if protagonista.x <= espessura_parede:
+            protagonista.x = espessura_parede
 
-        if protagonista.y <= 30:
-            protagonista.y = 29 # ---> Posibilita que ele toque a porta e entre na condição de passar pela porta
+        if protagonista.y <= espessura_parede:
+            protagonista.y = espessura_parede - 1 # ---> Posibilita que ele toque a porta e entre na condição de passar pela porta
 
-        if protagonista.x > comprimento - 32: # ---> Comprimento - comprimento do personagem
-            protagonista.x = comprimento - 32
+        if protagonista.x > comprimento - comprimento_personagem: # ---> Comprimento - comprimento do personagem
+            protagonista.x = comprimento - comprimento_personagem
 
-        if protagonista.y > largura - 32: # ---> Largura - largura do personagem
-            protagonista.y = largura - 32
+        if protagonista.y > largura - largura_personagem: # ---> Largura - largura do personagem
+            protagonista.y = largura - largura_personagem
 
 
 
@@ -82,14 +85,14 @@ while True:
         if protagonista.x <= 0:
             protagonista.x = 0
 
-        if protagonista.x >= 1280 - 32:
-            protagonista.x = 1280 - 32
+        if protagonista.x >= comprimento - comprimento_personagem:
+            protagonista.x = comprimento - comprimento_personagem
 
         if protagonista.y <= 0:
             protagonista.y = 0
 
-        if protagonista.y >= 720 - 32:
-            protagonista.y = 720 - 32
+        if protagonista.y >= largura - largura_personagem:
+            protagonista.y = largura - largura_personagem
 
 
 
@@ -102,7 +105,7 @@ while True:
 
     # Desenhar ambientes
     if ambiente_atual == "casa":
-        rect_azul, rect_verde, parede, parede2 = coletaveis.itens(tela, x_novo, y_novo) # ---> Faz o desenho do bloco azul
+        rect_azul, rect_verde, parede, parede2 = coletaveis.itens(tela, x_novo, y_novo, espessura_parede) # ---> Faz o desenho do bloco azul
 
 
 
