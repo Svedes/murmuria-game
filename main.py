@@ -4,6 +4,7 @@ from sys import exit
 import config # ---> Importa as configurações do jogo
 import jogador # ---> Importa o arquivo do jogador
 import coletaveis # ---> Importa os coletáveis do jogo
+import npcs
 
 pygame.init() # ---> Inicializa o pygame
 
@@ -18,6 +19,16 @@ comprimento_personagem = 32
 largura_personagem = 32
 protagonista = jogador.Personagem(x, y, vida, velocidade, comprimento_personagem, largura_personagem) # ---> Classe personagem
 
+# Npc
+posicao_x = 563
+posicao_y = 378
+fonte_npc = pygame.font.SysFont("arial", 26)
+falas = ["Olá tudo bem, me chamo Jorge", "A natureza é linda, não é mesmo?", "Bom, tenho que ir, o dever me chama"]
+npc_teste = npcs.Jorge(posicao_x, posicao_y, falas)
+
+
+
+
 # Configurações 
 espessura_parede = 30
 relogio = pygame.time.Clock()
@@ -30,7 +41,7 @@ pontos = 0
 
 
 while True:
-
+    interagiu = False
     relogio.tick(60) # ---> FPS
     mensagem = f'pontos: {pontos}'
     texto_formatado = fonte.render(mensagem, True, (255, 255, 255))
@@ -47,15 +58,15 @@ while True:
 
 
 
-
+    # Eventos
     for event in pygame.event.get():
         if event.type == QUIT:
             exit()
 
         # Apertar E pra interagir com objetos
-        # if event.type == pygame.KEYDOWN: # ---> Tecla de interação com itens e objetos
-            # if event.key == pygame.K_e:
-                # interagiu = True
+        if event.type == pygame.KEYDOWN: # ---> Tecla de interação com itens e objetos
+            if event.key == pygame.K_e:
+                interagiu = True
 
 
 
@@ -94,6 +105,8 @@ while True:
         if protagonista.y >= largura - largura_personagem:
             protagonista.y = largura - largura_personagem
 
+        
+
 
 
 
@@ -122,15 +135,46 @@ while True:
 
 
     elif ambiente_atual == "natureza":
-        porta = pygame.draw.rect(tela, (101, 67, 33), (600, 690, 160, 30))
-        amarelo = pygame.draw.rect(tela, (255, 222, 33), (563, 378, 50, 50))
 
+        jorge = npc_teste.desenhar(tela)
+        porta = pygame.draw.rect(tela, (101, 67, 33), (600, 690, 160, 30))
+
+
+        if npc_teste.perto(protagonista) == True:
+            if interagiu:
+                npc_teste.conversar()
+        # Caso o jogador andar para longe, fecha o diálogo
+        else:
+            npc_teste.falando = False
+            npc_teste.indice_falas = 0
+
+
+        # Se o diálogo estiver aberto, desenha o dialogo
+        if npc_teste.falando:
+            # Retângulos que vão representar a aba de fala do npc
+            pygame.draw.rect(tela, (0, 0, 0), (140, 520, 1000, 140))
+            pygame.draw.rect(tela, (255, 222, 33), (140, 520, 1000, 140), 4)
+
+            # Renderização da fala atual do npc
+            texto_jorge = fonte_npc.render(npc_teste.fala_atual(), True, (255, 255, 255))
+            tela.blit(texto_jorge, (170, 550)) # ---> Posição que vai ficar o texto
+        
+
+
+    
 
         if personagem.colliderect(porta):
             ambiente_atual = "casa"
             protagonista.x = 640
             protagonista.y = 80
     
+
+
+
+
+
+
+
     
     tela.blit(texto_formatado, (0, 400))
     pygame.display.update()
